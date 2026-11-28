@@ -1,10 +1,10 @@
-name = "moonpickle/moonpickle"
+name = "qinshoudada666-svg/moonpickle"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = ""
+repository = "https://github.com/qinshoudada666-svg/moonpickle"
 
 license = "Apache-2.0"
 

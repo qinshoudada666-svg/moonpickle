@@ -1,4 +1,4 @@
 import {
   "moonbitlang/core/bench",
-  "moonpickle/moonpickle" @mp,
+  "qinshoudada666-svg/moonpickle" @mp,
 } for "test"

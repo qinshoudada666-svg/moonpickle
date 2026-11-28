@@ -1,11 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonpickle/moonpickle/vm"
+package "qinshoudada666-svg/moonpickle/vm"
 
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
-  "moonpickle/moonpickle/codec",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/codec",
+  "qinshoudada666-svg/moonpickle/types",
 }
 
 // Values

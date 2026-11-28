@@ -1,7 +1,7 @@
 import {
   "moonbitlang/core/async/fs",
   "moonbitlang/core/env",
-  "moonpickle/moonpickle" @mp,
+  "qinshoudada666-svg/moonpickle" @mp,
 }
 
 supported_targets = "wasm+native"

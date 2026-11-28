@@ -1,6 +1,6 @@
 import {
   "moonbitlang/core/encoding/utf8",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/types",
 }
 
 import {

@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonpickle/moonpickle/encoder"
+package "qinshoudada666-svg/moonpickle/encoder"
 
 import {
   "moonbitlang/core/bigint",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/types",
 }
 
 // Values

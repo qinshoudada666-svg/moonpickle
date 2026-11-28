@@ -3,5 +3,5 @@ import {
   "moonbitlang/core/double",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/string",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/types",
 }

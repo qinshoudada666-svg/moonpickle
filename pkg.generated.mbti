@@ -1,12 +1,12 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonpickle/moonpickle"
+package "qinshoudada666-svg/moonpickle"
 
 import {
-  "moonpickle/moonpickle/archive",
-  "moonpickle/moonpickle/codec",
-  "moonpickle/moonpickle/scanner",
-  "moonpickle/moonpickle/types",
-  "moonpickle/moonpickle/vm",
+  "qinshoudada666-svg/moonpickle/archive",
+  "qinshoudada666-svg/moonpickle/codec",
+  "qinshoudada666-svg/moonpickle/scanner",
+  "qinshoudada666-svg/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/vm",
 }
 
 // Values

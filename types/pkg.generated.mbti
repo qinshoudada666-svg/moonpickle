@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonpickle/moonpickle/types"
+package "qinshoudada666-svg/moonpickle/types"
 
 import {
   "moonbitlang/core/bigint",

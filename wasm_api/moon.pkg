@@ -1,5 +1,5 @@
 import {
-  "moonpickle/moonpickle" @mp,
+  "qinshoudada666-svg/moonpickle" @mp,
 }
 
 supported_targets = "js+wasm+wasm-gc"

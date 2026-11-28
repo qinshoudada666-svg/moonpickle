@@ -2,11 +2,11 @@ import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/buffer",
   "moonbitlang/core/encoding/utf8",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/types",
 }
 
 import {
   "moonbitlang/core/string",
-  "moonpickle/moonpickle/codec",
-  "moonpickle/moonpickle/vm",
+  "qinshoudada666-svg/moonpickle/codec",
+  "qinshoudada666-svg/moonpickle/vm",
 } for "test"

@@ -1,10 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonpickle/moonpickle/codec"
+package "qinshoudada666-svg/moonpickle/codec"
 
 import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
-  "moonpickle/moonpickle/types",
+  "qinshoudada666-svg/moonpickle/types",
 }
 
 // Values
