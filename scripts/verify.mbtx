@@ -1,0 +1,36 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+async fn run_step(label : String, program : String, args : Array[String]) -> Unit {
+  println("==> \{label}")
+  @async.with_task_group(group => {
+    let child = @process.spawn(group, program, args, stdout=Inherit, stderr=Inherit)
+    let exit_code = child.wait()
+    if exit_code != 0 {
+      fail("\{label} failed with exit code \{exit_code}")
+    }
+  })
+}
+
+///|
+fn main {
+  run_step("Type-check all targets with --deny-warn", "moon", [
+    "check", "--target", "all", "--deny-warn",
+  ])
+  run_step("Run unit, black-box, and docstring tests", "moon", ["test", "-v"])
+  run_step("Build JS ESM foreign library", "moon", [
+    "build", "--target", "js", "wasm_api",
+  ])
+  run_step("Build Wasm-GC foreign library", "moon", [
+    "build", "--target", "wasm-gc", "wasm_api",
+  ])
+  run_step("Run CLI self-contained demo", "moon", [
+    "run", "cmd/moonpickle", "--", "demo",
+  ])
+  println("\nAll MoonPickle verification gates passed.")
+}

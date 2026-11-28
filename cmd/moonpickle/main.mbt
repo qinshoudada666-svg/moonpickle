@@ -144,7 +144,7 @@ fn print_usage() -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   if args.length() < 2 {
     print_usage()

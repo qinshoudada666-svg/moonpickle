@@ -4,6 +4,8 @@ import {
   "moonpickle/moonpickle" @mp,
 }
 
+supported_targets = "wasm+native"
+
 pkgtype(kind: "executable")
 
 options(

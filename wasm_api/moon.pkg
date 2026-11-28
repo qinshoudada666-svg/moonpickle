@@ -2,6 +2,8 @@ import {
   "moonpickle/moonpickle" @mp,
 }
 
+supported_targets = "js+wasm+wasm-gc"
+
 pkgtype(kind: "foreign_library")
 
 options(
