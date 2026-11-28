@@ -1,0 +1,180 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/types"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn all_opcodes() -> Array[Opcode]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PickleError {
+  UnexpectedEof(offset~ : Int32, context~ : String)
+  UnknownOpcode(offset~ : Int32, byte~ : Byte)
+  InvalidProtocol(offset~ : Int32, version~ : Int32)
+  InvalidArgument(offset~ : Int32, opcode~ : String, detail~ : String)
+  InvalidUtf8(offset~ : Int32, detail~ : String)
+  StackUnderflow(offset~ : Int32, opcode~ : String)
+  MissingMark(offset~ : Int32, opcode~ : String)
+  MissingMemo(offset~ : Int32, key~ : Int32)
+  InvalidStackType(offset~ : Int32, opcode~ : String, detail~ : String)
+  MissingStop(offset~ : Int32)
+  LimitExceeded(offset~ : Int32, limit~ : String, value~ : Int32)
+  EncodeUnsupported(detail~ : String)
+  InvalidArchive(detail~ : String)
+}
+pub impl Show for PickleError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DecodeLimits {
+  max_ops : Int32
+  max_stack_depth : Int32
+  max_memo_entries : Int32
+  max_bytes_len : Int32
+  max_container_items : Int32
+  max_nesting_depth : Int32
+}
+pub fn DecodeLimits::default() -> Self
+pub fn DecodeLimits::strict() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Instruction {
+  offset : Int32
+  length : Int32
+  opcode : Opcode
+  arg : OpArg
+  proto : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OpArg {
+  NoArg
+  IntArg(Int32)
+  UInt64Arg(UInt64)
+  BigIntArg(@bigint.BigInt)
+  FloatArg(Double)
+  BoolArg(Bool)
+  StrArg(String)
+  BytesArg(Bytes)
+  PairArg(String, String)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Opcode {
+  Int
+  BinInt
+  BinInt1
+  BinInt2
+  Long
+  Long1
+  Long4
+  StringOp
+  BinString
+  ShortBinString
+  BinBytes
+  ShortBinBytes
+  BinBytes8
+  ByteArray8
+  NextBuffer
+  ReadOnlyBuffer
+  NoneOp
+  NewTrue
+  NewFalse
+  Unicode
+  ShortBinUnicode
+  BinUnicode
+  BinUnicode8
+  Float
+  BinFloat
+  EmptyList
+  Append
+  Appends
+  List
+  EmptyTuple
+  Tuple
+  Tuple1
+  Tuple2
+  Tuple3
+  EmptyDict
+  Dict
+  SetItem
+  SetItems
+  EmptySet
+  AddItems
+  FrozenSet
+  Pop
+  Dup
+  Mark
+  PopMark
+  Get
+  BinGet
+  LongBinGet
+  Put
+  BinPut
+  LongBinPut
+  Memoize
+  Ext1
+  Ext2
+  Ext4
+  Global
+  StackGlobal
+  Reduce
+  Build
+  Inst
+  Obj
+  NewObj
+  NewObjEx
+  Proto
+  Stop
+  Frame
+  PersId
+  BinPersId
+}
+pub fn Opcode::from_byte(Byte) -> Self?
+pub fn Opcode::min_protocol(Self) -> Int32
+pub fn Opcode::name(Self) -> String
+pub fn Opcode::to_byte(Self) -> Byte
+pub impl Show for Opcode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Value {
+  PNone
+  PBool(Bool)
+  PInt(@bigint.BigInt)
+  PFloat(Double)
+  PStr(String)
+  PBytes(Bytes)
+  PByteArray(Bytes)
+  PList(Array[Value])
+  PTuple(Array[Value])
+  PDict(Array[(Value, Value)])
+  PSet(Array[Value])
+  PFrozenSet(Array[Value])
+  PGlobal(module_name~ : String, qualname~ : String)
+  PStackGlobal(module_val~ : Value, name_val~ : Value)
+  PExt(Int32)
+  PPersId(Value)
+  POutOfBandBuffer(index~ : Int32, is_readonly~ : Bool)
+  PReduce(callable~ : Value, args~ : Value)
+  PNewObj(cls~ : Value, args~ : Value)
+  PNewObjEx(cls~ : Value, args~ : Value, kwargs~ : Value)
+  PInst(module_name~ : String, class_name~ : String, args~ : Array[Value])
+  PObj(cls~ : Value, args~ : Array[Value])
+  PBuild(target~ : Value, state~ : Value)
+  PMemoRef(Int32)
+}
+pub fn Value::int(Int32) -> Self
+pub fn Value::int64(Int64) -> Self
+pub fn Value::is_pure_data(Self) -> Bool
+pub fn Value::to_json_value(Self) -> @json.Json
+pub fn Value::to_python_repr(Self, max_depth? : Int32) -> String
+pub impl @json.ToJson for Value
+
+// Type aliases
+
+// Traits
