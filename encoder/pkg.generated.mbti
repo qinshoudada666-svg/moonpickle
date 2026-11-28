@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/encoder"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonpickle/moonpickle/types",
+}
+
+// Values
+pub fn encode(@types.Value, protocol? : Int32, use_framing? : Bool, max_depth? : Int32) -> Bytes raise @types.PickleError
+
+pub fn encode_twos_complement_le(@bigint.BigInt) -> Bytes
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
