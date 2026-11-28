@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/vm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonpickle/moonpickle/codec",
+  "moonpickle/moonpickle/types",
+}
+
+// Values
+pub fn execute_bytes(BytesView, limits? : @types.DecodeLimits) -> ExecResult raise @types.PickleError
+
+pub fn execute_stream(@codec.DecodedStream, limits? : @types.DecodeLimits) -> ExecResult raise @types.PickleError
+
+pub fn extract_pytorch_tensors(@types.Value) -> Array[TensorDescriptor]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EventKind {
+  GlobalImport(module_name~ : String, qualname~ : String)
+  DynamicStackGlobal
+  CallReduce
+  CallNewObj
+  CallNewObjEx
+  CallInst(module_name~ : String, class_name~ : String)
+  CallObj
+  ApplyBuild
+  ExtRegistry(code~ : Int32)
+  PersistentLoad
+  OutOfBandBuffer(index~ : Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExecResult {
+  value : @types.Value
+  stream : @codec.DecodedStream
+  events : Array[TraceEvent]
+  memo_count : Int32
+  max_stack_depth : Int32
+  cycle_detected : Bool
+  discarded_call_count : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TensorDescriptor {
+  name : String
+  storage_type : String
+  storage_key : String
+  device : String
+  storage_numel : Int64
+  storage_offset : Int64
+  shape : Array[Int64]
+  stride : Array[Int64]
+  requires_grad : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TraceEvent {
+  offset : Int32
+  opcode : @types.Opcode
+  kind : EventKind
+  expr : @types.Value
+  mut discarded : Bool
+}
+
+// Type aliases
+
+// Traits
