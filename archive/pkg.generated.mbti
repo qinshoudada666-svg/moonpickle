@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/archive"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonpickle/moonpickle/types",
+}
+
+// Values
+pub fn is_zip(BytesView) -> Bool
+
+pub fn parse_zip(BytesView) -> ZipArchive raise @types.PickleError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ZipArchive {
+  entries : Array[ZipEntry]
+  leading_bytes : Int32
+  trailing_bytes : Int32
+  anomalies : Array[String]
+}
+pub fn ZipArchive::pickle_entries(Self) -> Array[ZipEntry]
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct ZipEntry {
+  name : String
+  compression_method : Int32
+  crc32 : UInt32
+  compressed_size : Int32
+  uncompressed_size : Int32
+  local_header_offset : Int32
+  data_offset : Int32
+}
+pub fn ZipEntry::read_stored(Self, BytesView) -> BytesView raise @types.PickleError
+
+// Type aliases
+
+// Traits

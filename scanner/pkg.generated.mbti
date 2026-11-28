@@ -1,0 +1,88 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/scanner"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonpickle/moonpickle/types",
+  "moonpickle/moonpickle/vm",
+}
+
+// Values
+pub fn classify_global(String, String, Policy) -> GlobalThreat
+
+pub fn scan(BytesView, policy? : Policy, limits? : @types.DecodeLimits) -> ScanReport raise @types.PickleError
+
+pub fn scan_pickle_bytes(BytesView, policy? : Policy, limits? : @types.DecodeLimits, source_entry? : String) -> ScanReport raise @types.PickleError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Finding {
+  rule_id : String
+  severity : Severity
+  offset : Int32
+  opcode : String
+  title : String
+  detail : String
+  expression : String
+  source_entry : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GlobalThreat {
+  CriticalExec
+  ReflectionGadget
+  ExfilOrIo
+  AllowedByPolicy
+  UnlistedGlobal
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Policy {
+  StrictData
+  PyTorchSafe
+  NumPySafe
+  Custom(allow~ : Array[(String, String)], deny~ : Array[(String, String)])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScanReport {
+  verdict : Verdict
+  risk_score : Int32
+  protocol : Int32
+  is_archive : Bool
+  streams_scanned : Int32
+  instruction_count : Int32
+  cycle_detected : Bool
+  globals_found : Array[String]
+  findings : Array[Finding]
+  tensors : Array[@vm.TensorDescriptor]
+}
+pub fn ScanReport::to_json_value(Self) -> @json.Json
+pub fn ScanReport::to_sarif_json(Self, artifact_uri? : String) -> @json.Json
+pub fn ScanReport::to_text(Self) -> String
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) enum Severity {
+  Info
+  Medium
+  High
+  Critical
+}
+pub fn Severity::as_str(Self) -> String
+pub impl Show for Severity
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  Safe
+  Suspicious
+  Malicious
+}
+pub fn Verdict::as_str(Self) -> String
+pub impl Show for Verdict
+
+// Type aliases
+
+// Traits
