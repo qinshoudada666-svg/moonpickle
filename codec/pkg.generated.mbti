@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/codec"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonpickle/moonpickle/types",
+}
+
+// Values
+pub fn decode_all_streams(BytesView, limits? : @types.DecodeLimits) -> Array[DecodedStream] raise @types.PickleError
+
+pub fn decode_stream(BytesView, limits? : @types.DecodeLimits, start_offset? : Int32) -> DecodedStream raise @types.PickleError
+
+pub fn decode_twos_complement_le(BytesView) -> @bigint.BigInt
+
+pub fn disassemble(DecodedStream) -> String
+
+pub fn opcode_histogram(DecodedStream) -> Map[String, Int32]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DecodedStream {
+  instructions : Array[@types.Instruction]
+  declared_protocol : Int32?
+  highest_protocol : Int32
+  bytes_consumed : Int32
+  trailing_bytes : Int32
+  frame_count : Int32
+}
+pub fn DecodedStream::effective_protocol(Self) -> Int32
+
+// Type aliases
+
+// Traits
