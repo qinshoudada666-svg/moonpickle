@@ -1,0 +1,48 @@
+name: MoonPickle CI & CPython Differential Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MoonBit 1.0 toolchain
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Run MoonBit 4-target check (--deny-warn)
+        run: moon check --target all --deny-warn
+
+      - name: Run MoonBit unit, docstring & README tests
+        run: moon test
+
+      - name: Run .mbtx verification gate
+        run: moonx scripts/verify.mbtx
+
+      - name: Run live CPython differential & fuzzing harness (604 cases)
+        run: python3 scripts/diff_cpython.py
+
+      - name: Build JS Foreign Library & run Node.js smoke check
+        run: |
+          moon build --target js --release
+          node -e "
+            import('./_build/js/release/build/wasm_api/wasm_api.js').then(m => {
+              const p = Buffer.from('80049521000000000000008c05706f736978948c0673797374656d9493948c0677686f616d6994859452942e', 'hex').toString('hex');
+              const r = JSON.parse(m.moonpickle_scan_hex(p, 'pytorch'));
+              if (r.verdict !== 'MALICIOUS') process.exit(1);
+              console.log('JS Foreign Library smoke OK:', r.verdict, r.risk_score);
+            });
+          "
