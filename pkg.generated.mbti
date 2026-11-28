@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle"
+
+import {
+  "moonpickle/moonpickle/archive",
+  "moonpickle/moonpickle/codec",
+  "moonpickle/moonpickle/scanner",
+  "moonpickle/moonpickle/types",
+  "moonpickle/moonpickle/vm",
+}
+
+// Values
+pub fn all_opcodes() -> Array[@types.Opcode]
+
+pub fn classify_global(String, String, @scanner.Policy) -> @scanner.GlobalThreat
+
+pub fn decode(BytesView, limits? : @types.DecodeLimits) -> @codec.DecodedStream raise @types.PickleError
+
+pub fn decode_all_streams(BytesView, limits? : @types.DecodeLimits) -> Array[@codec.DecodedStream] raise @types.PickleError
+
+pub fn disassemble(BytesView, limits? : @types.DecodeLimits) -> String raise @types.PickleError
+
+pub fn encode(@types.Value, protocol? : Int32, use_framing? : Bool) -> Bytes raise @types.PickleError
+
+pub fn execute(BytesView, limits? : @types.DecodeLimits) -> @vm.ExecResult raise @types.PickleError
+
+pub fn extract_pytorch_tensors(@types.Value) -> Array[@vm.TensorDescriptor]
+
+pub fn is_zip(BytesView) -> Bool
+
+pub fn opcode_histogram(@codec.DecodedStream) -> Map[String, Int32]
+
+pub fn parse_zip(BytesView) -> @archive.ZipArchive raise @types.PickleError
+
+pub fn scan(BytesView, policy? : @scanner.Policy, limits? : @types.DecodeLimits) -> @scanner.ScanReport raise @types.PickleError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @types {type DecodeLimits}
+
+pub using @codec {type DecodedStream}
+
+pub using @vm {type EventKind}
+
+pub using @vm {type ExecResult}
+
+pub using @scanner {type Finding}
+
+pub using @scanner {type GlobalThreat}
+
+pub using @types {type Instruction}
+
+pub using @types {type OpArg}
+
+pub using @types {type Opcode}
+
+pub using @types {type PickleError}
+
+pub using @scanner {type Policy}
+
+pub using @scanner {type ScanReport}
+
+pub using @scanner {type Severity}
+
+pub using @vm {type TensorDescriptor}
+
+pub using @vm {type TraceEvent}
+
+pub using @types {type Value}
+
+pub using @scanner {type Verdict}
+
+pub using @archive {type ZipArchive}
+
+pub using @archive {type ZipEntry}
+
+// Traits

@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonpickle/moonpickle" @mp,
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": true,
+)

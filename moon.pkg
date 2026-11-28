@@ -1,0 +1,8 @@
+import {
+  "moonpickle/moonpickle/archive",
+  "moonpickle/moonpickle/codec",
+  "moonpickle/moonpickle/encoder",
+  "moonpickle/moonpickle/scanner",
+  "moonpickle/moonpickle/types",
+  "moonpickle/moonpickle/vm",
+}

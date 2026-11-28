@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonpickle/moonpickle/wasm_api"
+
+// Values
+pub fn moonpickle_disassemble_hex(String) -> String
+
+pub fn moonpickle_scan_hex(String, String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
